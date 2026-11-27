@@ -42,7 +42,7 @@
     $("kstamps").innerHTML = Object.entries(V).filter(([k]) => C.some(c => c.verdict === k)).map(([k, v]) => `<button type="button" data-v="${k}" aria-pressed="false" title="${v[2]}"><span class="stamp ${v[1]}" style="transform:none;padding:1px 6px">${v[0]}</span><b>${C.filter(c => c.verdict === k).length}</b></button>`).join("");
     const topics = ["All", ...new Set(C.map(c => c.topic))];
     $("ktopics").innerHTML = topics.map(t => `<button type="button" class="chip" data-t="${esc(t)}" aria-pressed="${t === "All"}">${esc(t)}</button>`).join("");
-    $("ksrc").innerHTML = `<p>Infographics checked: ${Object.values(sheets).map(s => esc(s.full)).join("; ")}. Checked on ${esc(d.checked_on)} against Anthropic's help center, documentation, and product pages only.</p>`;
+    $("ksrc").innerHTML = `<p>Infographics checked: ${Object.values(sheets).map(s => `${esc(s.full)} (checked ${esc(s.checked_on || d.checked_on)})`).join("; ")}. Every claim was checked against Anthropic's help center, documentation, and product pages only.</p>`;
     $("kq").addEventListener("input", e => { state.q = e.target.value; render(); });
     $("ktopics").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; state.topic = b.dataset.t; document.querySelectorAll("#ktopics .chip").forEach(x => x.setAttribute("aria-pressed", x === b)); render(); });
     $("kstamps").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; state.v = state.v === b.dataset.v ? null : b.dataset.v; document.querySelectorAll("#kstamps button").forEach(x => x.setAttribute("aria-pressed", x.dataset.v === state.v)); render(); });

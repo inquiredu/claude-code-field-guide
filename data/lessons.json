@@ -79,7 +79,8 @@
    "idea": [
     "A strong prompt answers four questions: What do you want? Who is it for? What does Claude need to know? What does a good result look like? You don't need special phrasing. Write it the way you'd brief a capable new colleague.",
     "The last question matters most and gets skipped most. \"Write an email to parents\" leaves everything open. \"Write a 120-word email to parents about Friday's early release; warm, plain language, one clear action at the end\" tells Claude exactly when it's done.",
-    "Several popular cheat sheets boil this down to one line: I want to [task] so that [success criteria]. It's a handy starting shape, not a magic formula."
+    "Several popular cheat sheets boil this down to one line: I want to [task] so that [success criteria]. It's a handy starting shape, not a magic formula.",
+    "When a prompt grows past a few lines, label its parts. Wrapping each part in tags, like <context>, <instructions>, and <example>, helps Claude tell your background from your request. Any clear names work; Anthropic's prompting guide just asks you to use them consistently. A one-sentence role, like \"You're an editor for a parent newsletter,\" helps too. Skip the shouting: the same guide suggests plain wording over \"CRITICAL\" and \"MUST.\""
    ],
    "try": {
     "intro": "Take a vague request and make it specific, then compare the results.",
@@ -120,12 +121,16 @@
     }
    ],
    "credit": {
-    "text": "The one-line \"I want to [task] so that [success criteria]\" shape appears in Ruben Hassid's How to AI infographics."
+    "text": "The one-line \"I want to [task] so that [success criteria]\" shape appears in Ruben Hassid's How to AI infographics. The tagged-prompt idea comes from a \"first AI team\" prompt by @eng_khairallah1."
    },
    "sources": [
     {
      "title": "Anthropic: Prompt engineering overview",
-     "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview"
+     "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview"
+    },
+    {
+     "title": "Anthropic: Prompting best practices",
+     "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     }
    ],
    "terms": [
@@ -717,12 +722,13 @@
    "id": "stay-in-control",
    "path": "code",
    "title": "Stay in control",
-   "minutes": 9,
+   "minutes": 10,
    "why": "An agent that edits files needs clear brakes. Claude Code has several, and knowing them makes it safe to experiment.",
    "idea": [
     "By default Claude Code asks before it changes files or runs commands. Press Shift+Tab to cycle permission modes: manual (asks first), accept edits, and plan. In plan mode it researches and proposes a plan without changing anything, which is a good way to start any bigger task.",
     "Press Esc to stop Claude mid-response and redirect it; the work so far is kept. If a change goes wrong, /rewind rolls the conversation or the file changes back to an earlier point. Pressing Esc twice on an empty prompt opens the same rewind menu.",
-    "Before you accept work, look at it: /diff shows every file change. For anything shared with others, /code-review checks your changes for bugs and /security-review checks them for security risks."
+    "Before you accept work, look at it: /diff shows every file change. For anything shared with others, /code-review checks your changes for bugs and /security-review checks them for security risks.",
+    "A rule in your prompt or CLAUDE.md, like \"always ask before deleting anything,\" is a request. Claude will usually follow it, but it isn't a lock. Anthropic's docs say permission rules \"are enforced by Claude Code, not by the model.\" For a real gate, add an ask or deny rule with /permissions, or a hook (see the hooks lesson). In Cowork, the same job falls to the Manually approve setting, which Anthropic suggests for anything hard to undo, like sending messages or making purchases."
    ],
    "try": {
     "intro": "Practice the brakes on a harmless task.",
@@ -761,6 +767,17 @@
      ],
      "answer": 1,
      "explain": "/rewind rolls back the conversation, the file changes, or both, to an earlier point."
+    },
+    {
+     "q": "You wrote \"never delete files without asking\" in CLAUDE.md. What is it?",
+     "options": [
+      "A permission rule Claude Code enforces",
+      "A request Claude will usually follow, but not a lock",
+      "A hook",
+      "Ignored entirely"
+     ],
+     "answer": 1,
+     "explain": "Instructions shape what Claude tries to do. Permission rules and hooks are what Claude Code enforces."
     }
    ],
    "sources": [
@@ -771,6 +788,14 @@
     {
      "title": "Interactive mode",
      "url": "https://code.claude.com/docs/en/interactive-mode"
+    },
+    {
+     "title": "Configure permissions",
+     "url": "https://code.claude.com/docs/en/permissions"
+    },
+    {
+     "title": "Use Claude Cowork safely",
+     "url": "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely"
     }
    ],
    "terms": [
@@ -845,6 +870,154 @@
     "Context window",
     "Token",
     "Extended thinking"
+   ]
+  },
+  {
+   "id": "add-plugins-carefully",
+   "path": "code",
+   "title": "Add plugins and skills carefully",
+   "minutes": 9,
+   "why": "A plugin can add a whole kit of skills, hooks, and tools in one step. That's powerful, and it's also code running on your computer.",
+   "idea": [
+    "A plugin bundles skills, agents, hooks, MCP servers, or other pieces that Claude Code installs as one unit. Type /plugin to browse them. Claude Code adds Anthropic's official marketplace, claude-plugins-official, the first time you start it, and you install from it by name, as in /plugin install superpowers@claude-plugins-official.",
+    "Official doesn't mean Anthropic wrote it. Most of what the official marketplace lists comes from partners and other authors, and any plugin can run code on your computer with your permissions. Before you install, select the plugin in /plugin and read its Will install list. If it adds hooks, open its source and read what each one runs.",
+    "You don't need a plugin for one skill. A skill is a folder with a SKILL.md file: put it in ~/.claude/skills/ for all your projects, or .claude/skills/ for one. Every skill adds a little to Claude's context on every turn, so run /skill-doctor now and then to see what each one costs and how often it's used, and turn off what you don't use."
+   ],
+   "try": {
+    "intro": "Look before you install.",
+    "prompt": "I'm reviewing a Claude Code plugin before installing it. Here is its hooks/hooks.json file:\n\n[paste the file]\n\nExplain in plain language what each hook runs and when it runs. Point out anything that deletes files, sends data somewhere, or needs a closer look.",
+    "steps": [
+     "In Claude Code, type /plugin and open the Discover tab.",
+     "Pick a plugin that looks useful and read its Will install list before choosing anything.",
+     "If it adds hooks, open its homepage or GitHub link, find hooks/hooks.json, and paste it into the prompt.",
+     "Install only if you're comfortable with everything it adds. Then run /skill-doctor."
+    ]
+   },
+   "check": [
+    "I read a plugin's Will install list before installing anything.",
+    "I can explain why a plugin from the official marketplace still deserves a look.",
+    "I ran /skill-doctor and know which skills I actually use."
+   ],
+   "quiz": [
+    {
+     "q": "What does a plugin's place in the official marketplace tell you?",
+     "options": [
+      "Anthropic wrote it",
+      "It was audited line by line",
+      "It's in Anthropic's catalog, but it may come from another author, so review it first",
+      "It can't run code"
+     ],
+     "answer": 2,
+     "explain": "Most of the official marketplace comes from partners and other authors. Any plugin can run code with your permissions, so look at what it adds first."
+    },
+    {
+     "q": "You have 30 skills installed and use 4 of them. What helps?",
+     "options": [
+      "Run /skill-doctor, then turn off the ones you don't use",
+      "Nothing; unused skills cost nothing",
+      "Reinstall Claude Code",
+      "Type /clear"
+     ],
+     "answer": 0,
+     "explain": "Every skill adds to Claude's context on every turn. /skill-doctor shows each one's cost and how often it's used."
+    }
+   ],
+   "credit": {
+    "text": "Prompted by the \"Top 50 Claude Skills\" infographic (author not shown), shared in the ClaudeUniversity community. Many of its skills don't exist; the Tool guide lists what held up."
+   },
+   "sources": [
+    {
+     "title": "Plugins overview",
+     "url": "https://code.claude.com/docs/en/plugins/overview"
+    },
+    {
+     "title": "Anthropic's plugin marketplaces",
+     "url": "https://code.claude.com/docs/en/plugins/anthropic-marketplaces"
+    },
+    {
+     "title": "Plugin security and trust",
+     "url": "https://code.claude.com/docs/en/plugins/security"
+    },
+    {
+     "title": "Skills",
+     "url": "https://code.claude.com/docs/en/skills"
+    }
+   ],
+   "terms": [
+    "Plugin",
+    "Skill"
+   ]
+  },
+  {
+   "id": "automate-with-hooks",
+   "path": "code",
+   "title": "Automate the checkpoints with hooks",
+   "minutes": 10,
+   "why": "Some steps should happen every time, not whenever Claude remembers. Hooks make Claude Code run them for you.",
+   "idea": [
+    "A hook is a command Claude Code runs on its own at a set moment: before a tool runs, after a file is edited, when Claude finishes, or when it needs your attention. Unlike an instruction in a prompt or CLAUDE.md, a hook isn't something Claude chooses to follow. Claude Code runs it every time.",
+    "Start with what's built in. Claude Code already sends a desktop notification in Ghostty, Kitty, and iTerm2 (once you turn on iTerm2's alerts) when it finishes or stops to ask permission while you're away. In other terminals, a Notification hook can play a sound or show an alert. A PreToolUse hook goes further: it can block an action, such as any command containing rm -rf, even in modes that skip approval prompts.",
+    "Hooks run with your full user permissions, so read any hook before you add it, including ones that come inside a plugin. Type /hooks to see every hook you have and where each one came from."
+   ],
+   "try": {
+    "intro": "Set up one hook that tells you when Claude needs you.",
+    "prompt": "Add a Notification hook to my user settings (~/.claude/settings.json) that shows a desktop notification saying \"Claude Code needs your attention\" when you're waiting on me. I'm on [macOS / Windows / Linux]. Show me the exact change and explain each part before you save it.",
+    "steps": [
+     "Open Claude Code in any folder and send the prompt, filled in.",
+     "Read the change before approving it. It should only add a hooks entry.",
+     "Type /hooks and find your hook under Notification.",
+     "Ask for something that needs your permission, switch to another window, and wait for the alert."
+    ]
+   },
+   "check": [
+    "I can explain the difference between a rule in my prompt and a hook.",
+    "I read a hook's command before adding it.",
+    "My Notification hook shows up in /hooks and fired at least once."
+   ],
+   "quiz": [
+    {
+     "q": "You want Claude Code to never run rm -rf, even in modes that skip approval. What's reliable?",
+     "options": [
+      "Write \"never run rm -rf\" in CLAUDE.md",
+      "Ask in every prompt",
+      "A PreToolUse hook that blocks it",
+      "A bigger model"
+     ],
+     "answer": 2,
+     "explain": "Instructions shape what Claude tries to do. A PreToolUse hook that denies the call blocks it in every permission mode."
+    },
+    {
+     "q": "Why read a hook before you add it?",
+     "options": [
+      "It runs with your full user permissions",
+      "Hooks cost extra",
+      "Hooks slow Claude down",
+      "You can't remove them later"
+     ],
+     "answer": 0,
+     "explain": "A command hook can change, delete, or read any file your account can."
+    }
+   ],
+   "credit": {
+    "text": "The \"Top 50 Claude Skills\" infographic files hook tools under skills. They're a different thing; the Sheet check explains."
+   },
+   "sources": [
+    {
+     "title": "Automate actions with hooks",
+     "url": "https://code.claude.com/docs/en/hooks-guide"
+    },
+    {
+     "title": "Hooks reference",
+     "url": "https://code.claude.com/docs/en/hooks"
+    },
+    {
+     "title": "Terminal configuration: notifications",
+     "url": "https://code.claude.com/docs/en/terminal-config"
+    }
+   ],
+   "terms": [
+    "Hook",
+    "Claude Code"
    ]
   }
  ]

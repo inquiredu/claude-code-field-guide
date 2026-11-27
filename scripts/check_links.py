@@ -56,11 +56,17 @@ def check_github(owner, repo):
     return "ok", ""
 
 
+def site(url):
+    """Host without a leading www., so example.com and www.example.com count as one site."""
+    host = urllib.parse.urlsplit(url).netloc.lower()
+    return host[4:] if host.startswith("www.") else host
+
+
 def check_web(url):
     for method in ("HEAD", "GET"):
         try:
             status, final, _ = request(url, method=method)
-            if final.rstrip("/") != url.rstrip("/") and urllib.parse.urlsplit(final).netloc != urllib.parse.urlsplit(url).netloc:
+            if final.rstrip("/") != url.rstrip("/") and site(final) != site(url):
                 return "watch", f"Redirects to another site: {final}"
             return "ok", ""
         except urllib.error.HTTPError as e:

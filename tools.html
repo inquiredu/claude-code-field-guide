@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tool Guide · Claude Field Guide</title>
-<meta name="description" content="54 Claude Code tools, skills, and MCP servers from a popular cheat sheet, each link checked, broken ones fixed, and every entry explained in plain language.">
+<meta name="description" content="55 Claude Code tools, skills, and MCP servers from popular cheat sheets, each link checked, broken ones fixed, and every entry explained in plain language.">
 <meta property="og:title" content="Claude Code Tool Guide">
-<meta property="og:description" content="Every tool from the viral Claude Code cheat sheet, checked link by link and explained in plain language.">
+<meta property="og:description" content="Every tool from the viral Claude Code cheat sheets, checked link by link and explained in plain language.">
 <meta property="og:type" content="website">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="assets/inquiredu.css?v=2">
-<link rel="stylesheet" href="assets/style.css?v=2">
+<link rel="stylesheet" href="assets/style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#deck">Skip to the tools</a>
@@ -23,9 +23,9 @@
 </div></nav>
 <div class="wrap">
 <header class="page-head">
-  <div class="eyebrow" id="eyebrow">Tool guide · links checked October 13, 2026</div>
+  <div class="eyebrow" id="eyebrow">Tool guide · updated November 27, 2026</div>
   <h1>Claude Code <span>tool guide</span></h1>
-  <p class="lede">Every entry from the "Claude Code Resource Bible" cheat sheet, inspected one by one. Each card is stamped with what we found: the link works as described, the link was broken and is now fixed, or the cheat sheet described the tool wrong. Star the ones you want in your stack.</p>
+  <p class="lede">Every entry from the "Claude Code Resource Bible" cheat sheet, plus what held up from the "Top 50 Claude Skills" sheet, inspected one by one. Each card is stamped with what we found: the link works as described, the link was broken and is now fixed, or the cheat sheet described the tool wrong. Star the ones you want in your stack.</p>
   <div class="tally" id="tally" role="group" aria-label="Filter by inspection stamp"></div>
 </header>
 
@@ -46,11 +46,20 @@
 
 <section class="bloopers" aria-labelledby="bl">
   <h2 id="bl">Cheat sheet bloopers</h2>
+  <h3>"Claude Code Resource Bible"</h3>
   <ul>
     <li>16 of the 55 links were dead or wouldn't load. Eight point to the same GitHub account, <code>micholasoxford</code>, which has no such repos. Each now points to the official or best-known working equivalent, with the original shown crossed out on its card.</li>
     <li>8 entries describe the tool wrong. "Loop" is a screen-recording video editor, not a task runner. "Clawd Cursor" has nothing to do with Cursor. "Superpowers" isn't browser or LinkedIn tooling.</li>
     <li>The numbering skips #20 and uses #29 twice. Dokploy is filed here as #19.</li>
     <li>Star counts on the cheat sheet couldn't be confirmed, so they're left off.</li>
+  </ul>
+  <h3>"Top 50 Claude Skills You Need Right Now"</h3>
+  <ul>
+    <li>22 of the 25 skills it credits to <code>ComposioHQ/awesome-claude-skills</code> aren't in that list, including every entry under Creative/Design and Creator Economy: Excel Formula, SQL Generator, Podcast Outline, Brand Voice Enforcer, and more. Only Invoice Organizer, File Organizer, and Content Research Writer are real.</li>
+    <li>TDD, Systematic Debugging, Brainstorming, Git Worktrees, and Finish Branch are listed as five tools. All five ship inside Superpowers (#29). "Defense-in-Depth" isn't a skill at all; it's a technique inside Superpowers' debugging skill.</li>
+    <li>The "Automation Hooks" section points to the awesome-claude-code list, which no longer has a Hooks section. Of its seven entries, only Claudio appears there by name; fcakyon's quality hooks come bundled in Codex Settings (#33). Hooks aren't skills, either; the <a href="check.html">Sheet check</a> explains the difference.</li>
+    <li>Tapestry isn't a knowledge-graph builder. It's a small set of skills for saving article text and YouTube transcripts, last updated in March 2026, so it isn't listed here.</li>
+    <li>Ten numbers are used twice, #22, #41, and #47 are missing, and some names are garbled ("Craltont Research," "Exel formula Skill").</li>
   </ul>
 </section>
 <footer class="site-foot">
@@ -58,6 +67,6 @@
   <p>Spotted something out of date? <a href="https://github.com/inquiredu/claude-code-field-guide/issues">Open an issue</a>. Code under <a href="https://github.com/inquiredu/claude-code-field-guide/blob/main/LICENSE">MIT</a>; written content under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Progress and stars are saved only in your browser.</p>
 </footer>
 </div>
-<script src="assets/tools.js"></script>
+<script src="assets/tools.js?v=3"></script>
 </body>
 </html>

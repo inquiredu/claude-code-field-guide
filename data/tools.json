@@ -1,9 +1,20 @@
 {
-  "verified": "2026-10-13",
-  "source": "\"Claude Code Resource Bible\" poster shared in the SATNA_PROJECT community on Reddit",
+  "sheets": {
+    "bible": {
+      "short": "Resource Bible",
+      "full": "\"Claude Code Resource Bible\" poster shared in the SATNA_PROJECT community on Reddit",
+      "checked_on": "2026-10-13"
+    },
+    "top50": {
+      "short": "Top 50 Skills",
+      "full": "\"Top 50 Claude Skills You Need Right Now\" infographic shared in the ClaudeUniversity community on Reddit",
+      "checked_on": "2026-11-27"
+    }
+  },
   "tools": [
     {
       "number": 0,
+      "sheet": "bible",
       "category": "Start Here",
       "name": "Beginner → Advanced Guide",
       "status": "ok",
@@ -13,6 +24,7 @@
     },
     {
       "number": 1,
+      "sheet": "bible",
       "category": "Official Anthropic",
       "name": "Official Docs",
       "status": "ok",
@@ -22,6 +34,7 @@
     },
     {
       "number": 2,
+      "sheet": "bible",
       "category": "Official Anthropic",
       "name": "Partner Network",
       "status": "ok",
@@ -32,6 +45,7 @@
     },
     {
       "number": 3,
+      "sheet": "bible",
       "category": "Official Anthropic",
       "name": "Certification",
       "status": "fixed",
@@ -42,6 +56,7 @@
     },
     {
       "number": 4,
+      "sheet": "bible",
       "category": "Official Anthropic",
       "name": "MCP Servers Repo",
       "status": "heads",
@@ -52,6 +67,7 @@
     },
     {
       "number": 5,
+      "sheet": "bible",
       "category": "Directories + Mega Lists",
       "name": "Everything Claude Code",
       "status": "relabel",
@@ -62,16 +78,18 @@
     },
     {
       "number": 6,
+      "sheet": "bible",
       "category": "Directories + Mega Lists",
       "name": "Mega Resource Repo",
       "status": "relabel",
       "summary": "The GitHub repo behind ECC (#5): skills, hooks, and agent tooling in 16 languages.",
       "poster_blurb": "GitHub mega collection",
       "note": "The README asks you to install only from github.com/affaan-m/ECC, the npm packages ecc-universal and ecc-agentshield, or ecc.tools.",
-      "url": "https://github.com/affaan-m/everything-claude-code"
+      "url": "https://github.com/affaan-m/ECC"
     },
     {
       "number": 7,
+      "sheet": "bible",
       "category": "Directories + Mega Lists",
       "name": "Awesome MCP Servers",
       "status": "ok",
@@ -81,6 +99,7 @@
     },
     {
       "number": 8,
+      "sheet": "bible",
       "category": "Directories + Mega Lists",
       "name": "Awesome Claude Skills",
       "status": "fixed",
@@ -91,6 +110,7 @@
     },
     {
       "number": 9,
+      "sheet": "bible",
       "category": "Directories + Mega Lists",
       "name": "Skill Codex",
       "status": "relabel",
@@ -101,15 +121,17 @@
     },
     {
       "number": 10,
+      "sheet": "bible",
       "category": "Directories + Mega Lists",
       "name": "Visual Skills Browser",
       "status": "relabel",
       "summary": "An install page for cmux skills: copy one prompt, paste it into Claude Code, and it writes a skill for managing several agents from one terminal.",
       "poster_blurb": "Browse skills visually",
-      "url": "https://cmux-artemzhutov.netlify.app/skills.html"
+      "url": "https://cmux.artemzhutov.com/skills"
     },
     {
       "number": 11,
+      "sheet": "bible",
       "category": "Directories + Mega Lists",
       "name": "50+ Best MCP Addons",
       "status": "ok",
@@ -119,6 +141,7 @@
     },
     {
       "number": 12,
+      "sheet": "bible",
       "category": "Directories + Mega Lists",
       "name": "MCP Server Guide",
       "status": "fixed",
@@ -129,6 +152,7 @@
     },
     {
       "number": 13,
+      "sheet": "bible",
       "category": "MCP Servers",
       "name": "Playwright",
       "status": "fixed",
@@ -140,6 +164,7 @@
     },
     {
       "number": 14,
+      "sheet": "bible",
       "category": "MCP Servers",
       "name": "Firecrawl",
       "status": "fixed",
@@ -150,16 +175,18 @@
     },
     {
       "number": 15,
+      "sheet": "bible",
       "category": "MCP Servers",
       "name": "Supabase",
       "status": "ok",
       "summary": "Connects Claude to your Supabase projects to manage tables, fetch config, and query data.",
       "poster_blurb": "DB + auth + edge functions",
       "note": "Supabase asks you to read its MCP security best practices before connecting.",
-      "url": "https://github.com/supabase-community/supabase-mcp"
+      "url": "https://github.com/supabase/mcp"
     },
     {
       "number": 16,
+      "sheet": "bible",
       "category": "MCP Servers",
       "name": "PostgreSQL",
       "status": "fixed",
@@ -171,6 +198,7 @@
     },
     {
       "number": 17,
+      "sheet": "bible",
       "category": "MCP Servers",
       "name": "GitHub",
       "status": "fixed",
@@ -181,16 +209,18 @@
     },
     {
       "number": 18,
+      "sheet": "bible",
       "category": "MCP Servers",
       "name": "Sentry",
       "status": "fixed",
-      "summary": "Sentry's official remote MCP server, tuned for debugging with coding agents. Same repo holds the Sentry CLI.",
+      "summary": "Sentry's official MCP server, tuned for debugging with coding agents. It now lives in Sentry's toolkit repo, alongside the Sentry CLI.",
       "poster_blurb": "Error monitoring",
-      "url": "https://github.com/getsentry/sentry-mcp",
+      "url": "https://github.com/getsentry/toolkit",
       "original_url": "https://github.com/micholasoxford/sentry-mcp"
     },
     {
       "number": 19,
+      "sheet": "bible",
       "category": "MCP Servers",
       "name": "Dokploy",
       "status": "ok",
@@ -200,6 +230,7 @@
     },
     {
       "number": 21,
+      "sheet": "bible",
       "category": "MCP Servers",
       "name": "Slack",
       "status": "fixed",
@@ -211,6 +242,7 @@
     },
     {
       "number": 22,
+      "sheet": "bible",
       "category": "MCP Servers",
       "name": "Notion",
       "status": "fixed",
@@ -222,6 +254,7 @@
     },
     {
       "number": 23,
+      "sheet": "bible",
       "category": "MCP Servers",
       "name": "Figma",
       "status": "fixed",
@@ -233,6 +266,7 @@
     },
     {
       "number": 24,
+      "sheet": "bible",
       "category": "MCP Servers",
       "name": "Linear",
       "status": "fixed",
@@ -244,6 +278,7 @@
     },
     {
       "number": 25,
+      "sheet": "bible",
       "category": "Articles + Blogs",
       "name": "10 CLI Tools for AI Coding",
       "status": "ok",
@@ -253,6 +288,7 @@
     },
     {
       "number": 26,
+      "sheet": "bible",
       "category": "Articles + Blogs",
       "name": "Best MCP Servers for Devs",
       "status": "ok",
@@ -263,6 +299,7 @@
     },
     {
       "number": 27,
+      "sheet": "bible",
       "category": "Articles + Blogs",
       "name": "MCP Config Guide",
       "status": "ok",
@@ -272,6 +309,7 @@
     },
     {
       "number": 28,
+      "sheet": "bible",
       "category": "Articles + Blogs",
       "name": "Agentmaxxing",
       "status": "unk",
@@ -283,17 +321,20 @@
     },
     {
       "number": 29,
+      "sheet": "bible",
       "category": "Skills + Extensions",
       "name": "Superpowers",
       "status": "fixed",
       "summary": "A full software-development method for coding agents, built from composable skills: brainstorm, plan, test-first build, and review.",
       "poster_blurb": "Browser + LinkedIn tools",
-      "note": "Wrong account name and wrong description on the cheat sheet. Works with Claude Code, Codex, Cursor, Gemini CLI, and others.",
+      "note": "Wrong account name and wrong description on the cheat sheet. Works with Claude Code, Codex, Cursor, Gemini CLI, and others. In Claude Code, install it from Anthropic's official marketplace with /plugin install superpowers@claude-plugins-official. Its skills include test-driven-development, systematic-debugging, brainstorming, using-git-worktrees, and finishing-a-development-branch, which the \"Top 50 Claude Skills\" sheet lists as five separate tools.",
       "url": "https://github.com/obra/superpowers",
-      "original_url": "https://github.com/ohra/superpowers"
+      "original_url": "https://github.com/ohra/superpowers",
+      "strike": true
     },
     {
       "number": 30,
+      "sheet": "bible",
       "category": "Skills + Extensions",
       "name": "Taste Skill",
       "status": "ok",
@@ -303,6 +344,7 @@
     },
     {
       "number": 31,
+      "sheet": "bible",
       "category": "Skills + Extensions",
       "name": "Chrome CDP",
       "status": "ok",
@@ -313,6 +355,7 @@
     },
     {
       "number": 32,
+      "sheet": "bible",
       "category": "Skills + Extensions",
       "name": "Delivery Lifecycle",
       "status": "ok",
@@ -322,6 +365,7 @@
     },
     {
       "number": 33,
+      "sheet": "bible",
       "category": "Skills + Extensions",
       "name": "Codex Settings",
       "status": "ok",
@@ -331,6 +375,7 @@
     },
     {
       "number": 34,
+      "sheet": "bible",
       "category": "Skills + Extensions",
       "name": "CLUI",
       "status": "ok",
@@ -340,6 +385,7 @@
     },
     {
       "number": 35,
+      "sheet": "bible",
       "category": "Skills + Extensions",
       "name": "Loop",
       "status": "relabel",
@@ -350,16 +396,18 @@
     },
     {
       "number": 36,
+      "sheet": "bible",
       "category": "Skills + Extensions",
       "name": "Clawd Cursor",
       "status": "relabel",
       "summary": "A desktop-control engine for AI agents: maps the screen into UI elements, acts on them, verifies each action, and routes everything through one safety checkpoint.",
       "poster_blurb": "Claude + Cursor",
       "note": "Unrelated to the Cursor editor.",
-      "url": "https://github.com/AmrDab/clawd-cursor"
+      "url": "https://github.com/AmrDab/clawdcursor"
     },
     {
       "number": 37,
+      "sheet": "bible",
       "category": "Terminal Multiplexers",
       "name": "cmux",
       "status": "ok",
@@ -369,6 +417,7 @@
     },
     {
       "number": 38,
+      "sheet": "bible",
       "category": "Terminal Multiplexers",
       "name": "gmux",
       "status": "ok",
@@ -378,6 +427,7 @@
     },
     {
       "number": 39,
+      "sheet": "bible",
       "category": "Terminal Multiplexers",
       "name": "claude-squad",
       "status": "ok",
@@ -387,6 +437,7 @@
     },
     {
       "number": 40,
+      "sheet": "bible",
       "category": "Terminal Multiplexers",
       "name": "dmux",
       "status": "ok",
@@ -396,16 +447,18 @@
     },
     {
       "number": 41,
+      "sheet": "bible",
       "category": "Terminal Multiplexers",
-      "name": "mux",
+      "name": "Xum (formerly mux)",
       "status": "heads",
       "summary": "Coder's coding-agent multiplexer: isolated workspaces (local, worktree, or SSH) with one view of how each has diverged.",
       "poster_blurb": "Isolated parallel dev",
-      "note": "Renamed to Xum after a trademark concern.",
-      "url": "https://github.com/coder/mux"
+      "note": "Renamed from mux to Xum after a trademark concern.",
+      "url": "https://github.com/coder/xum"
     },
     {
       "number": 42,
+      "sheet": "bible",
       "category": "Agent Frameworks",
       "name": "ClawTeam",
       "status": "ok",
@@ -415,6 +468,7 @@
     },
     {
       "number": 43,
+      "sheet": "bible",
       "category": "Agent Frameworks",
       "name": "CLI-Anything",
       "status": "ok",
@@ -424,16 +478,18 @@
     },
     {
       "number": 44,
+      "sheet": "bible",
       "category": "Agent Frameworks",
       "name": "Collaborator AI",
       "status": "ok",
       "summary": "A desktop app that lays out terminals, context files, and running code on one infinite canvas for working with agents.",
       "poster_blurb": "Multi-agent collab",
       "note": "Early-stage and changing quickly.",
-      "url": "https://github.com/collaborator-ai/collab-public"
+      "url": "https://github.com/collabs-inc/collab-public"
     },
     {
       "number": 45,
+      "sheet": "bible",
       "category": "Agent Frameworks",
       "name": "Autoresearch",
       "status": "fixed",
@@ -444,6 +500,7 @@
     },
     {
       "number": 46,
+      "sheet": "bible",
       "category": "Agent Frameworks",
       "name": "ACE Platform",
       "status": "relabel",
@@ -453,6 +510,7 @@
     },
     {
       "number": 47,
+      "sheet": "bible",
       "category": "Agent Frameworks",
       "name": "Hermes Agent",
       "status": "ok",
@@ -462,6 +520,7 @@
     },
     {
       "number": 48,
+      "sheet": "bible",
       "category": "Agent Frameworks",
       "name": "CopilotKit",
       "status": "ok",
@@ -471,6 +530,7 @@
     },
     {
       "number": 49,
+      "sheet": "bible",
       "category": "Automation + Infra",
       "name": "n8n-as-code",
       "status": "ok",
@@ -480,6 +540,7 @@
     },
     {
       "number": 50,
+      "sheet": "bible",
       "category": "Automation + Infra",
       "name": "Office Agents",
       "status": "fixed",
@@ -490,6 +551,7 @@
     },
     {
       "number": 51,
+      "sheet": "bible",
       "category": "Automation + Infra",
       "name": "Cloak Browser",
       "status": "heads",
@@ -500,6 +562,7 @@
     },
     {
       "number": 52,
+      "sheet": "bible",
       "category": "Automation + Infra",
       "name": "OpenLogs",
       "status": "ok",
@@ -509,6 +572,7 @@
     },
     {
       "number": 53,
+      "sheet": "bible",
       "category": "Automation + Infra",
       "name": "Vercel Chat SDK",
       "status": "ok",
@@ -518,6 +582,7 @@
     },
     {
       "number": 54,
+      "sheet": "bible",
       "category": "Automation + Infra",
       "name": "Self-Hosted Infra",
       "status": "heads",
@@ -525,6 +590,17 @@
       "poster_blurb": "Happy Engineering guide",
       "note": "These docs cover the original Happy CLI, now in maintenance mode; the newer Happy desktop app gets the new features.",
       "url": "https://happy.engineering/docs/guides/self-hosting"
+    },
+    {
+      "number": 100,
+      "sheet": "top50",
+      "category": "Directories + Mega Lists",
+      "name": "Awesome Claude Skills (Composio)",
+      "status": "heads",
+      "summary": "A large curated list of Claude skills, from document and coding helpers to app automations that run through Composio. Most entries are folders in this repo; some link to other authors' repos.",
+      "poster_blurb": "Credited as the source of 25 skills",
+      "note": "Only 3 of the 25 skills the sheet credits to this list are in it: Invoice Organizer, File Organizer, and Content Research Writer. The list doesn't say its skills are reviewed for safety, and its quick start asks for a Composio API key. For Word, Excel, PowerPoint, and PDF work, Anthropic publishes its own skills at github.com/anthropics/skills.",
+      "url": "https://github.com/ComposioHQ/awesome-claude-skills"
     }
   ]
 }

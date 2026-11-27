@@ -16,11 +16,15 @@
   const save = () => { try { localStorage.setItem("ccfg-stars", JSON.stringify([...stars])); } catch (e) {} };
 
   const state = { q: "", cat: "All", st: null, mine: false };
-  let D = [];
+  let D = [], sheets = {};
+
+  // Resource Bible cards keep the poster's own number; cards from other sheets show the sheet's name.
+  const label = d => d.sheet && d.sheet !== "bible" ? (sheets[d.sheet] || {}).short || "" :
+    d.number === 0 ? "Start" : "#" + String(d.number).padStart(2, "0");
 
   function card(d) {
-    const no = d.number === 0 ? "Start" : "#" + String(d.number).padStart(2, "0");
-    const struck = d.status === "relabel" || d.number === 29;
+    const no = label(d);
+    const struck = d.status === "relabel" || d.strike;
     return `<article class="card" id="tool-${d.number}">
       <div class="top"><div><div class="no">${no} · <span class="cat">${esc(d.category)}</span></div><h2>${esc(d.name)}</h2></div>
       <span class="stamp s-${d.status}" title="${STAMPS[d.status][1]}">${STAMPS[d.status][0]}</span></div>
@@ -43,7 +47,7 @@
       (state.cat === "All" || d.category === state.cat) &&
       (!state.st || d.status === state.st) &&
       (!state.mine || stars.has(d.number)) &&
-      (!q || [d.name, d.summary, d.poster_blurb, d.note || "", d.category, d.url].join(" ").toLowerCase().includes(q)));
+      (!q || [d.name, d.summary, d.poster_blurb, d.note || "", d.category, label(d), d.url].join(" ").toLowerCase().includes(q)));
     $("deck").innerHTML = list.length ? list.map(card).join("") :
       `<div class="empty">${state.mine && !stars.size ? "Your stack is empty. Tap ✦ on any card to add it." : "Nothing matches. Try a broader word or clear a filter."}</div>`;
     $("count").textContent = `Showing ${list.length} of ${D.length}`;
@@ -130,6 +134,7 @@
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(data => {
       D = data.tools;
+      sheets = data.sheets || {};
       wire();
       render();
       const m = location.hash.match(/^#tool-(\d+)$/);
