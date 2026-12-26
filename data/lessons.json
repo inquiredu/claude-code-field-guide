@@ -294,7 +294,7 @@
    "minutes": 6,
    "why": "Two settings shape every answer: which model you're using and how much effort it puts in. Defaults work well; knowing the dials helps when they don't.",
    "idea": [
-    "The model menu sits next to the send button. The current models are Fable 5.1, Opus 5.5, Sonnet 5.5, and Haiku 5.5; which ones you see depends on your plan. Bigger models are stronger on hard reasoning. Lighter ones are faster for quick tasks.",
+    "The model menu sits next to the send button. As of December 26, 2026, the newest are Fable 5.2, Opus 5.6, Sonnet 5.6, and Haiku 5.5, and your menu may list older ones too. Bigger models are stronger on hard reasoning. Lighter ones are faster for quick tasks.",
     "The same menu sets Effort, from Low to Max. On current models Claude decides how much to think on its own, and Effort tells it how hard to work. Higher effort can mean better answers on tough problems and slower ones on easy questions.",
     "Anthropic's advice is to keep the defaults for everyday work and turn things up when a task is genuinely hard. Ignore cheat sheets that say to always pick one model or always max everything out."
    ],

@@ -420,7 +420,7 @@
    "kind": "slash",
    "group": "Models & thinking",
    "verdict": "different",
-   "desc": "Toggles fast mode: Opus up to 2.5x faster at higher cost. Now Opus 5 and 4.8, not 4.6.",
+   "desc": "Toggles fast mode: up to 2.5x faster at higher cost. Now Fable 5.2, Opus 5.5, and Opus 5, not 4.6.",
    "sheet_said": "Opus 4.6 at 2.5x speed",
    "source_url": "https://code.claude.com/docs/en/fast-mode",
    "origin": "sheet"
