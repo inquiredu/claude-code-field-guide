@@ -391,7 +391,8 @@
       "stamp": "added",
       "related": [
         "Project",
-        "AI automation"
+        "AI automation",
+        "Plugin"
       ],
       "group": "Claude's toolkit"
     },
@@ -404,6 +405,45 @@
       "related": [
         "AI agent",
         "Tool use"
+      ],
+      "group": "Claude's toolkit"
+    },
+    {
+      "term": "Plugin",
+      "short": "A package that adds skills, hooks, agents, or tool servers to Claude Code in one install.",
+      "plain": "Plugins come from marketplaces, catalogs you browse with /plugin. Claude Code adds Anthropic's official marketplace for you, but most plugins in it come from partners and other authors. A plugin can run code on your computer, so check what it adds before you install it.",
+      "example": "Installing Superpowers to get a set of skills for planning, test-first coding, and debugging.",
+      "stamp": "added",
+      "related": [
+        "Skill",
+        "Hook",
+        "Model Context Protocol (MCP)"
+      ],
+      "group": "Claude's toolkit"
+    },
+    {
+      "term": "Hook",
+      "short": "A command Claude Code runs automatically at a set moment, like before a tool runs or when Claude finishes.",
+      "plain": "Hooks make something happen every time instead of relying on Claude to remember: format each edited file, block a risky command, or alert you when Claude needs you. They run with your full user permissions, so read one before you add it.",
+      "example": "A Notification hook that shows a desktop alert when Claude Code is waiting for your approval.",
+      "stamp": "added",
+      "related": [
+        "Claude Code",
+        "Plugin",
+        "Skill"
+      ],
+      "group": "Claude's toolkit"
+    },
+    {
+      "term": "Subagent",
+      "short": "A helper Claude hands a side task to. It works in its own context and reports back a summary.",
+      "plain": "Each subagent gets its own context window, instructions, and tool access, so a big search or a long log doesn't crowd your main conversation. Its work counts toward your plan's usage like the main conversation does. Claude Code also has experimental agent teams, which cost more and suit work that splits into independent parts.",
+      "example": "Claude Code sending a subagent to search a large codebase and return only what it found.",
+      "stamp": "added",
+      "related": [
+        "AI agent",
+        "Claude Code",
+        "Context window"
       ],
       "group": "Claude's toolkit"
     }
